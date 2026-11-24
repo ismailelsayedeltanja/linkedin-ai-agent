@@ -1,0 +1,34 @@
+git status : اتأكد الأول إن المشروع متعرف عليه Git
+git checkout git branch-b dev : اعمل البرانش الجديد وانقل عليه في خطوة واحدة سمّيه مثلاً dev
+git branch : اتأكد إنك بقيت واقف عليه (هتلاقي جنبه نجمة * ولونه أخضر)
+cd ..  : ارجع خطوه لورا 
+dir  : اعرف الملفات والمعلومات 
+Get-Content requirements.txt  :  لو عاوز تعرف المكتبات الي اتبني عليهاالايجنت 
+git add .  :  بحفظ كل الملفات الي انشاتها للمشروع 
+git commit -m "initial setup on dev branch"  : اعمل اول كومت لاول تعديل 
+git status  :  بتاكد ان الدنيا تمام بعد ما اخلص 
+علامة && في التيرمينال معناها: نفّذ الأمر الأول، ولو نجح نفّذ التاني فوراً
+
+
+
+
+عشان نفهم System Design و Agent Design للمشروع ده، محتاجين نكشف 3 حاجات بالأوامر:
+
+شوف المكتبات (عشان نعرف الـ Stack والـ Agent Framework):
+
+في PowerShell: Get-Content requirements.txt
+
+
+
+افتح شجرة فولدر الكود الأساسي linkedin_agent/:
+
+في PowerShell: tree linkedin_agent /F /A
+
+
+
+
+شوف الـ Services اللي شغالة في الـ System (docker-compose.yml):
+
+في PowerShell: Get-Content docker-compose.yml
+
+
