@@ -6,9 +6,13 @@ dir  : اعرف الملفات والمعلومات
 Get-Content requirements.txt  :  لو عاوز تعرف المكتبات الي اتبني عليهاالايجنت 
 git add .  :  بحفظ كل الملفات الي انشاتها للمشروع 
 git commit -m "initial setup on dev branch"  : اعمل اول كومت لاول تعديل 
+
 git status  :  بتاكد ان الدنيا تمام بعد ما اخلص 
 علامة && في التيرمينال معناها: نفّذ الأمر الأول، ولو نجح نفّذ التاني فوراً
 
+
+ده بنكتبه لم نحب نشوف كل سطر  امبورت في الكود
+Select-String -Path linkedin_agent\*.py -Pattern "^(import |from )"
 
 
 
