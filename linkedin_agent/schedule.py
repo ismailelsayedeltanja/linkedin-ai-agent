@@ -1,4 +1,6 @@
 ##مسؤول عن الجدولة الزمنية (بواسطة job-queue و tzdata) لتشغيل الإيجنت أوتوماتيكياً في مواعيد محددة
+##عامل import random مع ZoneInfo و next_sunday و candidate_weeks — ده بيكشف إن الجدولة فيها عنصر عشوائية محسوب (Jitter) عشان مواعيد النشر على لينكدإن تبان بشرية، وفيه دالة format_slot_ar لعرض الموعد بالعربي في تيليجرام.
+
 
 """Rotating weekly schedule.
 

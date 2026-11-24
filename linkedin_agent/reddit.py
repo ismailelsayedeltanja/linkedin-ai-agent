@@ -1,4 +1,7 @@
 ##أداة سحب المحتوى والترندات من Reddit (عبر httpx) عشان تغذي الإيجنت بأفكار ومواضيع حقيقية.
+##فيه import asyncio + import httpx — ده معناه إنه بيسحب البوستات من أكتر من Subreddit في نفس اللحظة بالتوازي بدل ما يستنى واحد ورا التاني.
+
+
 
 """Fetch this week's top posts from AI / software subreddits.
 

@@ -1,4 +1,8 @@
 ##بيدير أوامر تيليجرام والأزرار التفاعلية اللي بتوافق أو ترفض أو تعدّل منها البوستا 
+##ليه bot.py عامل import لكل الأدوات (LinkedInClient, Writer, RedditClient, StateStore)؟
+##لأن bot.py شغال هنا كـ Composition Root (غرفة التجميع) وبيطبق مبدأ Dependency Injection
+##هو اللي بينشئ الـ Clients دي، يدير فتحها وقفلها (عشان اتصالات httpx)، ويحقنها جوه Agent.
+
 
 """Telegram bot: the human-in-the-loop interface for the agent."""
 
