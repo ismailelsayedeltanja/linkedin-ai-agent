@@ -59,6 +59,27 @@ Select-String -Path linkedin_agent\*.py -Pattern "^(import |from )"
 
 
 
+
+من أسماء الكلاسات اللي استدعاها agent.py من state.py:Cycle, HistoryEntry, PendingInput, State, StateStore, Status, Topic
+
+ده مش ReAct Agent مفتوح بيدي للـ LLM حرية ينادي أدوات عشوائية في Loop (اللي غالباً بيتلخبط أو يصرف Tokens على الفاضي). ده Workflow / State-Machine Agent (FSM):
+
+كل أسبوع أو بوست اسمه Cycle (دورة حياة).
+
+الدورة دي بتتنقل بين حالات محددة في Status (مثلاً: بيدور على موضوع -> مستني تختار موضوع -> بيكتب مسودة -> مستني موافقتك أو تعديلك -> مجدول -> اتنشر).
+
+لما البوت يقف مستني منك رسالة نصية (زي تعديل على البوست)، بيسجل ده في PendingInput.
+
+و HistoryEntry بيحفظ سجل اللي اتنشر عشان الإيجنت ميعيدش نفس الفكرة مرتين.
+
+
+
+
+
+
+
+
+
 ### عشان نفهم System Design و Agent Design للمشروع ده، محتاجين نكشف 3 حاجات بالأوامر:
 
 شوف المكتبات (عشان نعرف الـ Stack والـ Agent Framework):
