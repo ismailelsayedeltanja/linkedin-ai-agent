@@ -16,6 +16,49 @@ Select-String -Path linkedin_agent\*.py -Pattern "^(import |from )"
 
 
 
+[المستوى 4: نقطة التشغيل]
+  __main__.py ──▶ (bot.py, config.py)
+
+[المستوى 3: واجهة تيليجرام + تجميع النظام]
+  bot.py ──────▶ (agent.py + كل الأدوات عشان يجهّزها ويسلّمها للـ Agent)
+
+[المستوى 2: عقل الإيجنت - معزول تماماً عن تيليجرام!]
+  agent.py ────▶ (llm.py, reddit.py, linkedin.py, schedule.py, state.py, config.py)
+
+[المستوى 1: طبقة الأدوات والـ LLM]
+  llm.py ──────▶ (prompts.py, state.py)
+  reddit.py ───▶ (state.py)
+
+[المستوى 0: الأساسات - مبتقرأش من أي ملف جوه المشروع]
+  prompts.py   (مظهرش في البحث أصلاً لأنه مفيهوش ولا import — نصوص صافية)
+  state.py     (نماذج البيانات بـ Pydantic)
+  config.py    (قراءة الـ .env بـ dataclasses مش Pydantic!)
+  schedule.py  (حساب المواعيد والتوقيت)
+  linkedin.py  (التعامل المباشر مع LinkedIn API)
+
+
+
+
+فصل تام بين الإيجنت وتيليجرام (Hexagonal Architecture / Dependency Inversion):
+بص على سطر 19 في agent.py:from typing import Protocol
+ولاحظ إن agent.py مبيعملش import لـ bot.py ولا لمكتبة telegram نهائياً!
+ده معناه إن الإيجنت بيطلب "وسيلة تواصل" بشكل عام (Interface عبر Protocol)، وبوت تيليجرام هو اللي بينفذها. لو بكرة قررت تنقل الإيجنت من Telegram لـ WhatsApp أو Slack، مش هتغير سطر واحد في agent.py.
+
+ليه bot.py عامل import لكل الأدوات (LinkedInClient, Writer, RedditClient, StateStore)؟
+مش عشان يكلمهم بنفسه، بل لأن bot.py شغال هنا كـ Composition Root (غرفة التجميع) وبيطبق مبدأ Dependency Injection: هو اللي بينشئ الـ Clients دي، يدير فتحها وقفلها (عشان اتصالات httpx)، ويحقنها جوه Agent.
+
+حفظ بيانات مقاوم للأعطال (Crash-Safe Atomic Writes):
+بص على state.py: عامل import tempfile و import os مع pydantic.
+المبرمج هنا مش بيكتب على ملف الـ JSON مباشرة (لأن الكهرباء لو قطعت أو Docker قفل في نص الكتابة الملف هيتلف). اللي بيعمله إنه بيكتب في ملف مؤقت (tempfile) وبعدين يبدّله مكان الملف الأصلي بأمر ذري واحد (os.replace).
+
+تزامن حقيقي في سحب الداتا (Async Concurrency):reddit.py فيه import asyncio + import httpx — ده معناه إنه بيسحب البوستات من أكتر من Subreddit في نفس اللحظة بالتوازي بدل ما يستنى واحد ورا التاني.
+
+توقيت نشر طبيعي مش آلي:schedule.py عامل import random مع ZoneInfo و next_sunday و candidate_weeks — ده بيكشف إن الجدولة فيها عنصر عشوائية محسوب (Jitter) عشان مواعيد النشر على لينكدإن تبان بشرية، وفيه دالة format_slot_ar لعرض الموعد بالعربي في تيليجرام.
+
+
+
+
+
 ### عشان نفهم System Design و Agent Design للمشروع ده، محتاجين نكشف 3 حاجات بالأوامر:
 
 شوف المكتبات (عشان نعرف الـ Stack والـ Agent Framework):
