@@ -1,3 +1,5 @@
+##مسؤول عن الجدولة الزمنية (بواسطة job-queue و tzdata) لتشغيل الإيجنت أوتوماتيكياً في مواعيد محددة
+
 """Rotating weekly schedule.
 
 Post 0 goes out on Sunday, post 1 on Monday, post 2 on Tuesday ... post 6 on

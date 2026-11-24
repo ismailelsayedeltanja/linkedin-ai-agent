@@ -1,7 +1,8 @@
+#بناء صورة Docker اللي هتشغّل بيئة Python وتنسخ كود المشروع جواها.
 services:
   linkedin-agent:
     build: .
-    env_file: .env
-    volumes:
+    env_file: .env  #بيقرا الملفات من .env
+    volumes:        # بيربط فولدر ./data على جهازك بفولدر /app/data جوه الكونتينر مع restart: unless-stopped
       - ./data:/app/data
     restart: unless-stopped

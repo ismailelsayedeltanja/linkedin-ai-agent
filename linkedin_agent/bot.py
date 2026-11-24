@@ -1,3 +1,5 @@
+##بيدير أوامر تيليجرام والأزرار التفاعلية اللي بتوافق أو ترفض أو تعدّل منها البوستا 
+
 """Telegram bot: the human-in-the-loop interface for the agent."""
 
 from __future__ import annotations

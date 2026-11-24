@@ -1,3 +1,6 @@
+#مخزن الـ System Prompts وقوالب التعليمات اللي بتحدد شخصية الإيجنت وأسلوب كتابته وقواعد المحتوى، مفصولة عن كود الـ Python عشان تسهل صيانتها وتطويرها
+
+
 """Prompts for picking topics and writing the post in Egyptian Arabic."""
 
 TOPICS_SYSTEM = """\

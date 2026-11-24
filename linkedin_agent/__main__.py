@@ -1,4 +1,7 @@
+#نقطة البداية (Entry Point) — حجمه الصغير معناه إنه ملف تجميع وتشغيل فقط (Bootstrap) بيقرأ الإعدادات ويقوم البوت.
 """Entry point: `python -m linkedin_agent`."""
+#Bootstrap
+
 
 import logging
 import sys

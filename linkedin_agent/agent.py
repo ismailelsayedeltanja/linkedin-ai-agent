@@ -1,3 +1,5 @@
+#العقل المنظم (Orchestrator) — أضخم ملف في المشروع، وبيدير دورة حياة البوست بالكامل (البحث -> كتابة المسودة -> التعديل حسب ملاحظاتك -> التجهيز للنشر).
+
 """The weekly workflow, independent of Telegram.
 
     prep time  -> fetch Reddit trends, ask Claude for topics, send them to the user

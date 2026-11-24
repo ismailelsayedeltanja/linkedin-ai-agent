@@ -1,3 +1,5 @@
+##أداة الاتصال بـ LinkedIn API لنشر البوست النهائي بعد موافقتك 
+
 """Publish a text post to a LinkedIn member profile (Posts API)."""
 
 from __future__ import annotations

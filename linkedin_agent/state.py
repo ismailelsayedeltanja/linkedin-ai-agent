@@ -1,3 +1,5 @@
+##طبقة التخزين والذاكرة (Persistence Layer) — بتحفظ حالة المسودات، البوستات المنشورة، أو المواضيع المستخدمة داخل فولدر ./data عشان الداتا متضيعش لو الكونتينر قفل واشتغل تاني.
+
 """Persistent state (a single JSON file) so the bot survives restarts."""
 
 from __future__ import annotations

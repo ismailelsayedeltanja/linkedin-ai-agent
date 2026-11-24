@@ -1,3 +1,4 @@
+#بيحمّل إعدادات المشروع من .env باستخدام python-dotenv ويتحقق من صحتها وأنواعها بـ pydantic قبل ما البرنامج يبدأ.
 """Settings loaded from environment variables (or a .env file)."""
 
 from __future__ import annotations

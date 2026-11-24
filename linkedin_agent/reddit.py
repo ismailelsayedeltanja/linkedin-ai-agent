@@ -1,3 +1,5 @@
+##أداة سحب المحتوى والترندات من Reddit (عبر httpx) عشان تغذي الإيجنت بأفكار ومواضيع حقيقية.
+
 """Fetch this week's top posts from AI / software subreddits.
 
 Uses Reddit's OAuth API (app-only, client credentials) when REDDIT_CLIENT_ID and

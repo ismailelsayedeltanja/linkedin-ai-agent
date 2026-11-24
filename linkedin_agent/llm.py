@@ -1,3 +1,5 @@
+##طبقة الاتصال المباشر بـ Claude (anthropic) — حجمه الكبير يشير لوجود تعامل منظم مع الـ API (مثل الـ structured outputs أو tool calls أو معالجة الأخطاء والـ retries).
+
 """Claude calls: propose topics and write / revise the post."""
 
 from __future__ import annotations

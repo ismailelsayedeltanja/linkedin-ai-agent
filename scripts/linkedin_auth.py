@@ -1,3 +1,6 @@
+###سكريبت مستقل بتشغله مرة واحدة (أو عند تجديد الصلاحية) لعمل مصادقة OAuth مع LinkedIn واستخراج الـ Access Token عشان تحطه في .env.
+
+
 """Get a LinkedIn access token for the agent (run this on your own computer).
 
 1. Create an app at https://www.linkedin.com/developers/apps
