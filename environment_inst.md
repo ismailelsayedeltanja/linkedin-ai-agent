@@ -95,6 +95,16 @@ my_linkedinss_helper_bot
 فقط بعد موافقتك ومع وصول ميعاد الـ post_slot، agent.py بينادي LinkedInClient عشان ينشر البوست فعلياً على LinkedIn، ويجيبلك رابط البوست (post_url) يبعتهولك على تيليجرام، ويضيف البوست في HistoryEntry.
 000000000000
 
+
+
+###################################
+حفظ كمان إصدارات المكتبات الحالية بالظبط جوه المشروع قبل الضغط، نفّذ pip freeze > requirements-lock.txt
+
+
+
+حفظ نسخة احتياطية كاملة مضغوطة (ZIP) على الهارد
+Get-ChildItem -Force | Where-Object { $_.Name -notin '.linkedin', '__pycache__' } | Compress-Archive -DestinationPath "H:\Linkedin-Agent-backup.zip" -Force
+
 ##################################################
 انسخ القالب لملف .env حقيقي:
 Copy-Item .env.example .env
