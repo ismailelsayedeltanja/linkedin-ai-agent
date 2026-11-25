@@ -10,7 +10,7 @@ import re
 from datetime import date, datetime, timedelta, timezone
 
 import anthropic
-
+import httpx
 from . import prompts
 from .state import RedditPost, Topic
 
@@ -21,6 +21,9 @@ TARGET_MAX_CHARS = 2800
 WEB_SEARCH_MAX_USES = 15
 WEB_FETCH_MAX_USES = 8
 MAX_RESEARCH_TURNS = 8
+
+GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
+HN_SEARCH_URL = "https://hn.algolia.com/api/v1/search"
 
 
 class LLMError(RuntimeError):
@@ -115,8 +118,78 @@ def _bullets(items: list[str]) -> str:
     return "\n".join(f"- {t}" for t in items) if items else "(none yet)"
 
 
+###Groq--------
+
+async def _fetch_hn_trends(since_date: date, limit: int = 20) -> list[RedditPost]:
+    """Fetch recent AI & software engineering stories from Hacker News (free, no key)."""
+    since_ts = int(
+        datetime.combine(since_date, datetime.min.time(), tzinfo=timezone.utc).timestamp()
+    )
+    queries = ["AI LLM agent", "software engineering programming"]
+    seen: dict[str, RedditPost] = {}
+    try:
+        async with httpx.AsyncClient(timeout=20.0) as client:
+            for q in queries:
+                resp = await client.get(
+                    HN_SEARCH_URL,
+                    params={
+                        "query": q,
+                        "tags": "story",
+                        "numericFilters": f"created_at_i>{since_ts},points>30",
+                        "hitsPerPage": 15,
+                    },
+                )
+                resp.raise_for_status()
+                for hit in resp.json().get("hits", []):
+                    oid = str(hit.get("objectID", ""))
+                    if not oid or oid in seen:
+                        continue
+                    url = hit.get("url") or f"https://news.ycombinator.com/item?id={oid}"
+                    seen[oid] = RedditPost(
+                        id=f"hn_{oid}",
+                        kind="web",
+                        subreddit="HackerNews",
+                        title=hit.get("title") or "",
+                        score=int(hit.get("points") or 0),
+                        num_comments=int(hit.get("num_comments") or 0),
+                        permalink=url,
+                        selftext=(hit.get("story_text") or "")[:400],
+                        created_utc=float(hit.get("created_at_i") or 0),
+                    )
+    except httpx.HTTPError as exc:
+        log.warning("Could not fetch Hacker News trends: %s", exc)
+    posts = sorted(seen.values(), key=lambda p: p.score + p.num_comments * 2, reverse=True)
+    return posts[:limit]
+
 class Writer:
+    
+    #Groq--------
     def __init__(
+        self,
+        api_key: str | None,
+        persona: str,
+        model: str = "claude-opus-5-5",
+        effort: str = "high",
+        use_fallbacks: bool = True,
+        client: anthropic.AsyncAnthropic | None = None,
+        provider: str = "claude",
+    ):
+        self.provider = provider
+        self.api_key = api_key
+        self.client = (
+            client
+            if client is not None
+            else (anthropic.AsyncAnthropic(api_key=api_key) if provider == "claude" else None)
+        )
+        self.persona = persona
+        self.model = model
+        self.effort = effort
+        self.use_fallbacks = use_fallbacks
+    
+    
+    
+    
+    '''def __init__(
         self,
         api_key: str | None,
         persona: str,
@@ -130,7 +203,7 @@ class Writer:
         self.model = model
         self.effort = effort
         self.use_fallbacks = use_fallbacks
-
+'''
     async def _request(self, system: str, messages: list, output_config: dict, tools=None):
         kwargs: dict = {}
         if self.use_fallbacks:
@@ -165,6 +238,75 @@ class Writer:
         return response
 
     async def _call(self, system: str, user: str, json_schema: dict | None = None) -> str:
+        
+        ###Groq--------
+        if self.provider == "groq":
+            return await self._call_groq(system, user, json_schema=json_schema)
+        
+        
+        async def _call_groq(
+        self, system: str, user: str, json_schema: dict | None = None
+    ) -> str:
+        sys_prompt = system
+        payload: dict = {
+            "model": self.model,
+            "temperature": 0.7,
+        }
+        if json_schema:
+            sys_prompt += (
+                "\n\nReturn ONLY a valid JSON object matching this exact JSON Schema:\n"
+                + json.dumps(json_schema, ensure_ascii=False)
+            )
+            payload["response_format"] = {"type": "json_object"}
+        payload["messages"] = [
+            {"role": "system", "content": sys_prompt},
+            {"role": "user", "content": user},
+        ]
+        try:
+            async with httpx.AsyncClient(timeout=60.0) as client:
+                resp = await client.post(
+                    GROQ_API_URL,
+                    headers={
+                        "Authorization": f"Bearer {self.api_key}",
+                        "Content-Type": "application/json",
+                    },
+                    json=payload,
+                )
+        except httpx.HTTPError as exc:
+            raise LLMError(f"Could not reach the Groq API: {exc}") from exc
+
+        if resp.status_code == 401:
+            raise LLMError("GROQ_API_KEY is missing or invalid.")
+        if resp.status_code == 429:
+            raise LLMError("Groq API rate limit hit, try again in a minute.")
+        if resp.status_code >= 400:
+            raise LLMError(f"Groq API error {resp.status_code}: {resp.text[:300]}")
+
+        data = resp.json()
+        text = (data["choices"][0]["message"].get("content") or "").strip()
+        if not text:
+            raise LLMError("Groq returned an empty answer.")
+        return text
+
+    async def _research_topics_groq(
+        self,
+        recent_titles: list[str],
+        reddit_posts: list[RedditPost] | None = None,
+        n: int = 5,
+        today: date | None = None,
+    ) -> tuple[list[Topic], list[RedditPost]]:
+        """Fetch live weekly tech/AI trends from Hacker News + Reddit and synthesize topics."""
+        today = today or date.today()
+        hn_posts = await _fetch_hn_trends(today - timedelta(days=7))
+        all_posts = list(reddit_posts or []) + hn_posts
+        if not all_posts:
+            raise LLMError("Could not fetch any trends from Hacker News or Reddit.")
+        topics = await self.propose_topics(all_posts, recent_titles, n=n)
+        used_ids = {i for t in topics for i in t.source_ids}
+        sources = [p for p in all_posts if p.id in used_ids] or all_posts[:5]
+        return topics, sources
+        
+        
         output_config: dict = {"effort": self.effort}
         if json_schema:
             output_config["format"] = {"type": "json_schema", "schema": json_schema}
@@ -184,6 +326,15 @@ class Writer:
         """Let Claude search the web for this week's trends and submit topics.
         Returns the topics and the sources they point to."""
         today = today or date.today()
+        
+        
+        
+        #Groq--------
+        if self.provider == "groq":
+            return await self._research_topics_groq(recent_titles, reddit_posts, n=n, today=today)
+        
+        
+        
         reddit_block = (
             "\nThis week's top Reddit posts (strong signals, research them further):\n"
             + format_posts_for_topics(reddit_posts)

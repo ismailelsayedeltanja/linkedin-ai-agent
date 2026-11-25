@@ -229,13 +229,35 @@ class Bot:
             self.agent = Agent(
                 settings=settings,
                 store=StateStore(settings.state_file),
+                
+                ###Groq--------
                 writer=Writer(
+                    api_key=(
+                        settings.groq_api_key
+                        if settings.llm_provider == "groq"
+                        else settings.anthropic_api_key
+                    ),
+                    persona=settings.persona,
+                    model=(
+                        settings.groq_model
+                        if settings.llm_provider == "groq"
+                        else settings.claude_model
+                    ),
+                    effort=settings.claude_effort,
+                    use_fallbacks=settings.claude_fallbacks,
+                    provider=settings.llm_provider,
+                ),
+                
+                
+                '''writer=Writer(
                     api_key=settings.anthropic_api_key,
                     persona=settings.persona,
                     model=settings.claude_model,
                     effort=settings.claude_effort,
                     use_fallbacks=settings.claude_fallbacks,
-                ),
+                ),'''
+                
+                
                 reddit=RedditClient(
                     settings.reddit_user_agent,
                     settings.reddit_client_id,

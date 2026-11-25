@@ -77,6 +77,14 @@ class Settings:
     claude_model: str = "claude-opus-5-5"
     claude_effort: str = "high"
     claude_fallbacks: bool = True
+    
+    
+    #Groq--------
+    llm_provider: str = "claude"  # "claude" | "groq"
+    groq_api_key: str | None = None
+    groq_model: str = "llama-3.3-70b-versatile"
+    
+    
     trend_source: str = "web"  # "web" | "reddit" | "both"
     reddit_client_id: str | None = None
     reddit_client_secret: str | None = None
@@ -139,6 +147,13 @@ def load_settings(env_file: str | None = ".env") -> Settings:
         claude_model=_get("CLAUDE_MODEL", "claude-opus-5-5"),
         claude_effort=_get("CLAUDE_EFFORT", "high"),
         claude_fallbacks=_bool("CLAUDE_FALLBACKS", True),
+        
+        ##Groq--------
+        llm_provider=(_get("LLM_PROVIDER", "claude") or "claude").lower(),
+        groq_api_key=_get("GROQ_API_KEY"),
+        groq_model=_get("GROQ_MODEL", "llama-3.3-70b-versatile") or "llama-3.3-70b-versatile",
+        
+        
         trend_source=_trend_source(),
         reddit_client_id=_get("REDDIT_CLIENT_ID"),
         reddit_client_secret=_get("REDDIT_CLIENT_SECRET"),
@@ -169,4 +184,14 @@ def load_settings(env_file: str | None = ".env") -> Settings:
         raise ConfigError("POST_WINDOW_END must be after POST_WINDOW_START.")
     if start is not None and start.weekday() != 6:
         raise ConfigError("SCHEDULE_START_DATE must be a Sunday (the first post goes out on it).")
+    
+    ##Groq--------
+    #عشان لو اخترت groq ونسيت المفتاح، البرنامج ينبّهك فوراً وقت التشغيل
+    
+    if settings.llm_provider not in ("claude", "groq"):
+        raise ConfigError("LLM_PROVIDER must be 'claude' or 'groq'.")
+    if settings.llm_provider == "groq" and not settings.groq_api_key:
+        raise ConfigError("GROQ_API_KEY is required when LLM_PROVIDER=groq.")
+    
+    
     return settings
