@@ -249,13 +249,13 @@ class Bot:
                 ),
                 
                 
-                '''writer=Writer(
-                    api_key=settings.anthropic_api_key,
-                    persona=settings.persona,
-                    model=settings.claude_model,
-                    effort=settings.claude_effort,
-                    use_fallbacks=settings.claude_fallbacks,
-                ),'''
+                #writer=Writer(
+                #    api_key=settings.anthropic_api_key,
+                #    persona=settings.persona,
+                #    model=settings.claude_model,
+                #    effort=settings.claude_effort,
+                #    use_fallbacks=settings.claude_fallbacks,
+                #),
                 
                 
                 reddit=RedditClient(

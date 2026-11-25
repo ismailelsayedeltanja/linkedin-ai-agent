@@ -28,6 +28,15 @@ Select-String -Path linkedin_agent\*.py -Pattern "^(import |from )"
 
 أول ما توافق، يجدول البوست وينشره أوتوماتيك على LinkedIn في ميعاده، ويسجله في الذاكرة عشان ميعيدش نفس الفكرة بعدين.
 0
+##############################################
+Telegram
+
+My LinkedIn Agent
+my_linkedin_helper_bot
+my_linkedinss_helper_bot
+
+###############################################
+
 
 ################################################
 ###  IMP

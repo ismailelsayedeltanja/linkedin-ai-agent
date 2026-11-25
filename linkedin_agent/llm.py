@@ -244,9 +244,7 @@ class Writer:
             return await self._call_groq(system, user, json_schema=json_schema)
         
         
-        async def _call_groq(
-        self, system: str, user: str, json_schema: dict | None = None
-    ) -> str:
+    async def _call_groq(self, system: str, user: str, json_schema: dict | None = None) -> str:
         sys_prompt = system
         payload: dict = {
             "model": self.model,
