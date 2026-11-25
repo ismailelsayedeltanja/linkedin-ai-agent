@@ -151,7 +151,7 @@ def load_settings(env_file: str | None = ".env") -> Settings:
         ##Groq--------
         llm_provider=(_get("LLM_PROVIDER", "claude") or "claude").lower(),
         groq_api_key=_get("GROQ_API_KEY"),
-        groq_model=_get("GROQ_MODEL", "llama-3.3-70b-versatile") or "llama-3.3-70b-versatile",
+        groq_model=_get("GROQ_MODEL", "openai/gpt-oss-120b") or "qwen/qwen3.8-27b  ",
         
         
         trend_source=_trend_source(),
