@@ -58,6 +58,12 @@ python -c "import httpx; from linkedin_agent.config import load_settings; s = lo
 ### 5 اختبار اتصال حي بـ Groq API (Smoke Test)
 python -c "import asyncio; from linkedin_agent.config import load_settings; from linkedin_agent.llm import Writer; s = load_settings(); w = Writer(s.groq_api_key, s.persona, model=s.groq_model, provider='groq'); print('Config & Groq:', asyncio.run(w._call_groq('Reply with one word.', 'Say OK')))"
 
+
+### 6. اتأكد إن مفيش تعديلات مش محفوظة، وإن ملف .env وفولدر البيئة .linkedin مش داخلين ضمن ملفات Git
+git status
+git ls-files .env .linkedin
+
+### 7. 
 ---
 ## 4. تشغيل وإيقاف البوت
 
