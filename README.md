@@ -1,3 +1,18 @@
+# LinkedIn AI Agent (Multi-LLM + Telegram Human-in-the-Loop)
+
+An automated, production-oriented AI agent built in Python that researches weekly AI & software engineering trends, drafts engaging technical LinkedIn posts in natural Egyptian Arabic, and enforces a **Human-in-the-Loop (HITL)** approval workflow via Telegram before publishing.
+
+## Architecture & Engineering Highlights
+
+- **Modular Multi-LLM Adapter (`Writer`):** Decoupled LLM interface supporting seamless switching between **Groq API** (`openai/gpt-oss-120b`, `qwen/qwen3.8-27b`) via async `httpx` and **Anthropic Claude** without touching core agent logic.
+- **Human-in-the-Loop Control:** Full review, edit, approve, and reject cycle directly inside a private Telegram bot locked to your `TELEGRAM_CHAT_ID`.
+- **Fail-Fast Configuration & Safe Testing:** Strict environment validation at startup (`config.py`) with a built-in `DRY_RUN` mode to test the entire pipeline safely without posting live.
+- **Automated Scheduling:** Background weekly job execution powered by `APScheduler` with timezone support.
+
+## Tech Stack
+
+`Python 3` · `Asyncio` · `HTTPX` · `Groq API` · `Anthropic API` · `python-telegram-bot` · `APScheduler` · `LinkedIn API`
+
 # LinkedIn AI Agent 🤖
 
 An agent that writes and publishes **one LinkedIn post a week** about AI and software
