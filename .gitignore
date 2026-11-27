@@ -1,8 +1,24 @@
 # قوائم الملفات اللي بيتعملها تجاهل أثناء بناء Docker أو أثناء الـ git commit (زي .env وملفات الكاش)
 
-.venv/
 __pycache__/
 *.pyc
 .env
-data/
 .pytest_cache/
+
+# Virtual environments
+.linkedin/
+.vscode/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets & local data
+.env
+data/
+
+# Local notes (move to .git/info/exclude if you want their names hidden too)
+README_2.md
+git_instrauctions.md
+
