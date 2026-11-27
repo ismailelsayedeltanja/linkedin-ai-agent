@@ -203,3 +203,9 @@ git push
   Get-ChildItem -Force | Where-Object { $_.Name -notin '.linkedin', '__pycache__' } | Compress-Archive -DestinationPath "H:\Linkedin-Agent-backup.zip" -Force
 
 
+### فتح الفولدر مباشرة في Windows Explorer من التيرمينال:
+explorer .
+
+### طباعة المسار الكامل في التيرمينال:
+pwd
+
