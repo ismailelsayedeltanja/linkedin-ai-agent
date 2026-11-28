@@ -20,5 +20,6 @@ data/
 
 # Local notes (move to .git/info/exclude if you want their names hidden too)
 README_2.md
+README_2.MD
 git_instrauctions.md
 
